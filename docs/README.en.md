@@ -118,6 +118,8 @@ The LangCore rig starts with one sheet split into 47 layers using Nano Banana 3.
 
 [Agent Skill](../.agents/skills/nb3-live2d-studio/SKILL.md) · [FAQ](./FAQ_REMAKE.md) · [WebGL2](../src/engine/webglRenderer.ts) · [Physics3](../src/engine/physics.ts)
 
+> **[nb3-live2d-advanced](../.agents/skills/nb3-live2d-advanced/SKILL.md)** Polishing an existing character? Use the advanced workflow for face turns, occlusion and hand-prop contact, with the same 12-second rehearsal before and after each fix. It complements the original skill without replacing the renderer.
+
 <details>
 <summary>Highlights</summary>
 

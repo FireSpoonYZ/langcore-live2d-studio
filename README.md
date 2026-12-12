@@ -117,6 +117,8 @@ npm run deploy
 
 [Agent Skill](./.agents/skills/nb3-live2d-studio/SKILL.md) · [FAQ](./docs/FAQ_REMAKE.md) · [WebGL2](./src/engine/webglRenderer.ts) · [Physics3](./src/engine/physics.ts)
 
+> **[nb3-live2d-advanced](./.agents/skills/nb3-live2d-advanced/SKILL.md)** 已有角色需要精修？用高级版检查转头、遮挡和手持道具接触，并用同一段 12 秒排练做前后对比。它补充原版流程，不替换渲染器。
+
 <details>
 <summary>核心特性</summary>
 
