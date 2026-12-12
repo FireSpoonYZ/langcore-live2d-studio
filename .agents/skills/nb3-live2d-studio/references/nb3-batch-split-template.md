@@ -1,6 +1,6 @@
 # Nano Banana 3 Batch Split Template (4 passes, any finished artwork)
 
-This is the **default first step of Phase 1**: run it on the master image (or on finished full-body art used as the master) before any per-part prompt. It gets the first ~22 registered parts out of one image with four API calls, so a batch of 10–20 characters is practical. The 47-part hierarchy in [nb3-part-decomposition.md](./nb3-part-decomposition.md) is still the target: generate the parts this template does not produce (§4) with the per-part prompts there. When no API key is available for the script, fall back to per-part prompts for everything.
+For new flat art with approved processing and budget this is the default batch path, **not** a prerequisite for tuning. Use a fresh output directory per source or changed prompt. Preserve existing layers. Treat the results and the [47-part reference](./nb3-part-decomposition.md) as candidates; add only missing surfaces required by movement, clipping, contact or lighting.
 
 Script: [`scripts/nb3-batch-split/batch_split.py`](../../../../scripts/nb3-batch-split/batch_split.py). Prompts: `scripts/nb3-batch-split/prompts/p1_body.txt` … `p4_eyes.txt` (edit them there, the script reads them at start).
 
@@ -21,7 +21,7 @@ Crop rules:
 
 - Long side locks drag the P1 head layer down to the waist. Cap the head crop height at **1.25 × head width** so the face stays large.
 - The eye crop must leave each eye at least ~400 px wide in the 1536 input; below that the model merges lashes into the iris.
-- Do not write `girl` or `skull` in prompts. They trip the content filter (`HTTP 400 prohibited_content`); `anime character` and `top of the head` pass.
+- Treat an API refusal as a failed pass. Review the request and permissions, or use approved existing layers. Do not retry by evading safeguards.
 
 ## 2. Registration is mandatory
 
@@ -63,7 +63,7 @@ Every part is a full-canvas RGBA PNG at the source resolution (height capped at 
 | `14_hair_bangs` | `hair_bangs` | ahoge included |
 | `15_headwear` | `cat_ear_*` / `head_fin_*` / accessories | all head accessories together |
 
-Not produced by this template (do them with the per-part prompts of [nb3-part-decomposition.md](./nb3-part-decomposition.md)): independent ears, `neck_shadow`, the AIUEO mouth kit, closed/starry eyes, `eye_*_highlight_sub`, `eye_*_crease`, separate skirt and jacket, arms split per side. Downscale the parts onto the `864×1152` (or headroom-padded `3:4`) master canvas before feeding a `rigkit` recipe.
+Inspect for missing ears, neck shadow, mouth kit, expression layers, arm splits and cloth lining. Use the [part guide](./nb3-part-decomposition.md) when needed. Preserve original samples, then map crop origins, scale and pivots into the actual rig canvas. Hand-check landmarks and seams: an automated SIFT match on one layer does not prove its siblings line up.
 
 Each image folder also gets `compare.jpg` (original | restacked parts), `contact.jpg` (all parts on magenta) and `manifest.json` (crop boxes, part bounds, registration log, restack difference).
 
@@ -73,5 +73,5 @@ Each image folder also gets `compare.jpg` (original | restacked parts), `contact
 - Garments that sit both in front of and behind the body (open jackets, capes) can only go to one layer. In the field test, an open jacket went to the back layer and its front panels disappeared under the body layer; a dark sock came back white.
 - Highlights and lower lashes are tiny; check them on `compare.jpg`.
 - Bangs are one layer. Splitting them into crown + left/center/right pieces was tried separately: the crown layer ignored its "top third only" boundary, so it is not part of this template.
-- Rarely the API rejects a normal 1536 px input with `input token count … exceeds 131072`. The script retries it; a rerun reuses every cached pass.
+- Reuse cached passes only when source, prompts and crop transforms still match. Inspect partial results before rerunning a paid job.
 - Respect the source art licence. Non-commercial (`NC`) sources stay non-commercial after splitting.

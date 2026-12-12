@@ -117,14 +117,14 @@ npm run deploy
 
 [Agent Skill](./.agents/skills/nb3-live2d-studio/SKILL.md) · [FAQ](./docs/FAQ_REMAKE.md) · [WebGL2](./src/engine/webglRenderer.ts) · [Physics3](./src/engine/physics.ts)
 
-> **[nb3-live2d-advanced](./.agents/skills/nb3-live2d-advanced/SKILL.md)** 已有角色需要精修？用高级版检查转头、遮挡和手持道具接触，并用同一段 12 秒排练做前后对比。它补充原版流程，不替换渲染器。
+> **[nb3-live2d-advanced](./.agents/skills/nb3-live2d-advanced/SKILL.md)** 精修现有角色：用真实 WebGL2 渲染器检查转面与眼口，六秒表演和十二秒排练做同输入对照，另测惯性、面捕映射与道具接触。[复演方法](./.agents/skills/nb3-live2d-advanced/references/rehearsal.md) · `npm run test:skill`
 
 <details>
 <summary>核心特性</summary>
 
-- **Nano Banana 3 47 层精细拆件**：每眼 7 层果冻眼结构（眼白 Stencil 蒙版、虹膜、双层高光、星星眼、上下睫毛、双眼皮、微笑闭眼）、6 层 AIUEO + VBridger 口腔、无耳脸模 + 反视差双耳 + 高视差鼻尖、分层刘海/侧发/后发/呆毛、发光机械猫耳、独立双臂、百褶裙摆与垂坠飘带。
+- **Nano Banana 3 47 层精细拆件**：分层果冻眼结构（眼白 Stencil 蒙版、虹膜、双层高光、星星眼、上下睫毛、双眼皮、微笑闭眼）、6 层 AIUEO 口腔（支持收圆与撅嘴）、无耳脸模 + 反视差双耳 + 高视差鼻尖、分层刘海/侧发/后发/呆毛、发光机械猫耳、独立双臂、百褶裙摆与垂坠飘带。
 - **零 SDK 自研 WebGL2 2.5D 引擎**（`src/engine/`）：不依赖闭源 Cubism SDK；实现 4×4 三次贝塞尔曲面变形（FFD）、1D 贝塞尔路径变形、`Body → Neck → Head` 统一前向运动学（大幅转头零头颈错位），以及地道二次元渲染约定（**透眉、透眼、动态刘海额头投影**）。
-- **Physics3 耦合多段摆锤物理**（`src/engine/physics.ts`）：10 组耦合摆锤实时驱动刘海、三段侧发/后发、高弹呆毛、机械猫耳、2D 果冻眼高光晃动、外眼角睫毛微颤、百褶裙摆与机能飘带。
+- **自研耦合摆锤物理**（`src/engine/physics.ts`）：多组弹簧摆链实时驱动刘海、两段侧发/后发、高弹呆毛、机械猫耳、2D 果冻眼高光晃动、外眼角睫毛微颤、百褶裙摆与机能飘带。
 - **纯本地隐私面捕**（`src/engine/faceTracker.ts`）：离线打包 MediaPipe Face Landmarker（ARKit 52）+ 逐通道 One-Euro 自适应滤波 + 麦克风音频口型 + **隐私模式**（默认开启，隐藏摄像头画面，仅渲染暗色面部捕捉点云）。
 - **单图层独立放大预览**：点击任意拆件缩略图即可在灯箱中 `50%–500%` 缩放平移、切换亮暗透明棋盘格底色，并支持单层 PNG 下载。
 - **真·透明桌面浮窗（桌宠模式）**（本地开发可用）：在 `npm run dev` 启动后点击顶部工具栏「桌宠」按钮，即可将当前角色（含自行导入的 Live2D 角色）抠出为无边框透明置顶桌宠，支持透明区像素级穿透、`Ctrl + 左键` 快速切换穿透、120Hz 跟手拖拽与滚轮/角标等比缩放、右键与系统托盘菜单，以及全屏/遮挡不中断的独立面捕与口型同步。
@@ -135,16 +135,17 @@ npm run deploy
 <details>
 <summary>附带可复用 Agent Skill（`nb3-live2d-studio`）</summary>
 
-本仓库内置了一套完整封装、经过实战验证的 **Agent Skill**：[`.agents/skills/nb3-live2d-studio/SKILL.md`](./.agents/skills/nb3-live2d-studio/SKILL.md)。任何支持 Skill 的 AI Coding Agent（如 Antigravity、Claude Code、Cursor 等）都可以直接读取它，将**任意一张角色设定图**端到端复现为商用级 Web Live2D Studio：
+本仓库的 [nb3-live2d-studio](./.agents/skills/nb3-live2d-studio/SKILL.md) 用于从原创或获授权的角色稿制作 WebGL2 人物包与 Studio。具体可动范围取决于原画、补件和运行时支持。
 
 - **主流程入口**：[`.agents/skills/nb3-live2d-studio/SKILL.md`](./.agents/skills/nb3-live2d-studio/SKILL.md) — 6 阶段。用户喜欢结果之后，可以建议一段 [创意工坊](https://github.com/Misakago/langcore-live2d-studio/discussions/49) 回复。
-- **4 份模块化技术参考（按需渐进式加载）**：
-  - [`nb3-part-decomposition.md`](./.agents/skills/nb3-live2d-studio/references/nb3-part-decomposition.md) — 商用 47 层拆件 `zIndex` 规范、Nano Banana 3 提示词策略与 `pngjs` 像素对齐提取。
+- **模块化技术参考（按需加载）**：
+  - [`nb3-batch-split-template.md`](./.agents/skills/nb3-live2d-studio/references/nb3-batch-split-template.md) — 获准外部处理时的四轮批量拆图起步方案。
+  - [`nb3-part-decomposition.md`](./.agents/skills/nb3-live2d-studio/references/nb3-part-decomposition.md) — 47 层拆件及 `zIndex` 示例、Nano Banana 3 提示词策略与 `pngjs` 像素对齐提取。
   - [`webgl2-rig-physics-anime.md`](./.agents/skills/nb3-live2d-studio/references/webgl2-rig-physics-anime.md) — 零 SDK WebGL2 贝塞尔曲面变形、硬件 Stencil 蒙版、`Body → Neck → Head` 防头颈错位、防斜眼畸变与二次元透眉/透眼/刘海投影。
   - [`studio-ui-tracking-mobile.md`](./.agents/skills/nb3-live2d-studio/references/studio-ui-tracking-mobile.md) — MD3 + Apple HIG 桌面/移动端双工作台、纯本地 MediaPipe ARKit 52 + One-Euro 滤波、隐私点云模式与多点触控交互。
   - [`packaging-qa-cloudflare.md`](./.agents/skills/nb3-live2d-studio/references/packaging-qa-cloudflare.md) — 零外部 CDN 静态打包、Playwright WebGL 视觉验收、演示录屏与 Cloudflare Workers Static Assets 部署。
 
-**复用方式**：将 `.agents/skills/nb3-live2d-studio/` 复制到你的项目 `.agents/skills/`（或全局 `~/.gemini/config/skills/`）目录，发给 Agent 一张人设图并让它按 `nb3-live2d-studio` 执行即可。
+**复用方式**：制作和精修分别使用 `nb3-live2d-studio` 与 `nb3-live2d-advanced`。可复制两个技能目录阅读流程；调用 WebGL、Agent Driver 或运行回归测试需完整仓库和依赖。
 
 </details>
 

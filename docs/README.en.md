@@ -118,14 +118,14 @@ The LangCore rig starts with one sheet split into 47 layers using Nano Banana 3.
 
 [Agent Skill](../.agents/skills/nb3-live2d-studio/SKILL.md) · [FAQ](./FAQ_REMAKE.md) · [WebGL2](../src/engine/webglRenderer.ts) · [Physics3](../src/engine/physics.ts)
 
-> **[nb3-live2d-advanced](../.agents/skills/nb3-live2d-advanced/SKILL.md)** Polishing an existing character? Use the advanced workflow for face turns, occlusion and hand-prop contact, with the same 12-second rehearsal before and after each fix. It complements the original skill without replacing the renderer.
+> **[nb3-live2d-advanced](../.agents/skills/nb3-live2d-advanced/SKILL.md)** Polish an existing pack with a WebGL2 face grid, 6s acting and 12s rehearsal clips, plus inertia, webcam mapping and contact checks. [Replay guide](../.agents/skills/nb3-live2d-advanced/references/rehearsal.md) · `npm run test:skill`
 
 <details>
 <summary>Highlights</summary>
 
-- **47-Part Nano Banana 3 Rig**: 7-layer jelly eyes per eye (stencil-clipped sclera, iris, dual highlights, starry overlay, upper/lower lashes, crease, happy closed lid), 6-layer AIUEO + VBridger mouth, earless face base + negative-parallax ears + high-parallax nose, layered hair, jacket, pleated skirt, straps, ribbons, and glowing cybernetic cat ears.
+- **47-Part Nano Banana 3 Rig**: Layered jelly eyes (stencil-clipped sclera, iris, dual highlights, starry overlay, upper/lower lashes, crease, happy closed lid), 6-layer AIUEO mouth with funnel and pucker controls, earless face base + negative-parallax ears + high-parallax nose, layered hair, jacket, pleated skirt, straps, ribbons, and glowing cybernetic cat ears.
 - **Zero-SDK WebGL2 2.5D Engine** (`src/engine/`): No closed-source Cubism SDK dependency. Features 4×4 Cubic Bézier surface FFD, 1D Bézier path deformation, unified `Body → Neck → Head` forward kinematics (zero head-neck detachment), and authentic anime rendering passes (**translucent brows & lashes over bangs** + dynamic bangs forehead cast shadow).
-- **Physics3 Coupled Multi-Pendulums** (`src/engine/physics.ts`): 10 coupled spring-pendulum chains for bangs, 3-step side/back hair, bouncy ahoge, cat ears, 2D eye-jelly highlights, outer eyelash micro-wiggle, pleated skirt, and dangling ribbons.
+- **Custom Spring Physics** (`src/engine/physics.ts`): Coupled spring-pendulum chains for bangs, two-stage side/back hair, bouncy ahoge, cat ears, 2D eye-jelly highlights, outer eyelash micro-wiggle, pleated skirt, and dangling ribbons.
 - **100% Local Privacy Face Tracking** (`src/engine/faceTracker.ts`): Bundled MediaPipe Face Landmarker (ARKit 52) + per-channel One-Euro adaptive filter + microphone lip-sync + **Privacy Mode** (enabled by default; renders dark facial landmarks only, hiding raw webcam video).
 - **Interactive Layer Zoom Lightbox**: Click any of the 47 layers to inspect transparent RGBA details at `50%–500%` zoom with light/dark checkerboard toggle and single-layer PNG download.
 - **Transparent Desktop Pet Mode** (local dev): Click **Desktop Pet** in the toolbar during `npm run dev` to pop out the active Live2D character (including custom imported characters) into a frameless, always-on-top transparent Windows overlay with pixel-accurate click-through (`Ctrl + Left Click` toggle), 120Hz dragging & proportional wheel/corner resizing, right-click & system tray menu, and background-safe face tracking & lip-sync.
@@ -136,16 +136,17 @@ The LangCore rig starts with one sheet split into 47 layers using Nano Banana 3.
 <details>
 <summary>Reusable Agent Skill (`nb3-live2d-studio`)</summary>
 
-This repository ships a complete, production-tested **Agent Skill** at [`.agents/skills/nb3-live2d-studio/SKILL.md`](../.agents/skills/nb3-live2d-studio/SKILL.md) so AI coding agents (Antigravity, Claude Code, Cursor, etc.) can replicate this exact end-to-end Live2D workflow for **any new character**:
+Use [nb3-live2d-studio](../.agents/skills/nb3-live2d-studio/SKILL.md) to build WebGL2 character packs and the Studio from original or authorized artwork. Motion range depends on available views, layers and runtime support.
 
 - **Entrypoint**: [`.agents/skills/nb3-live2d-studio/SKILL.md`](../.agents/skills/nb3-live2d-studio/SKILL.md) — 6-phase orchestrator. After the user likes the result, you may suggest a reply for [创意工坊](https://github.com/Misakago/langcore-live2d-studio/discussions/49).
 - **Reference Guides**:
-  - [`nb3-part-decomposition.md`](../.agents/skills/nb3-live2d-studio/references/nb3-part-decomposition.md) — 47-part PSD layering hierarchy, Nano Banana 3 prompt playbook & pixel-aligned `pngjs` extraction.
+  - [`nb3-batch-split-template.md`](../.agents/skills/nb3-live2d-studio/references/nb3-batch-split-template.md) — Four-pass batch starter for authorized external processing.
+  - [`nb3-part-decomposition.md`](../.agents/skills/nb3-live2d-studio/references/nb3-part-decomposition.md) — Example 47-part layering hierarchy, Nano Banana 3 prompt playbook & pixel-aligned `pngjs` extraction.
   - [`webgl2-rig-physics-anime.md`](../.agents/skills/nb3-live2d-studio/references/webgl2-rig-physics-anime.md) — Zero-SDK WebGL2 Bézier FFD, Hardware Stencil masking, `Body → Neck → Head` FK (zero neck detachment), eye anti-shear, and anime translucent brows/lashes.
   - [`studio-ui-tracking-mobile.md`](../.agents/skills/nb3-live2d-studio/references/studio-ui-tracking-mobile.md) — MD3 + Apple HIG desktop & mobile Studio UI, local MediaPipe ARKit 52 + One-Euro filter, Privacy Mode, and multi-touch gestures.
   - [`packaging-qa-cloudflare.md`](../.agents/skills/nb3-live2d-studio/references/packaging-qa-cloudflare.md) — Zero-CDN static bundling, Playwright WebGL visual QA, demo recording, and Cloudflare Workers Static Assets deployment.
 
-**How to use in your own project**: copy `.agents/skills/nb3-live2d-studio/` into your workspace `.agents/skills/` directory (or global `~/.gemini/config/skills/`), give your agent a character reference sheet, and ask it to follow `nb3-live2d-studio`.
+**Reuse**: copy both skill directories for the guides. Use the full checkout and its dependencies for WebGL, Agent Driver and engine regression checks.
 
 </details>
 

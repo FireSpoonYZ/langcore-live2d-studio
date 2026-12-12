@@ -4,13 +4,13 @@
 Combine **Material Design 3** semantic surface/tonal elevation tokens with **Apple HIG** translucent frosted glass (`backdrop-filter: blur(24px) saturate(180%)`):
 - Support full Light & Dark modes via CSS custom properties (`--md-sys-color-surface*`, `--md-sys-color-primary*`, `--hig-glass-bg`, `--hig-glass-border`, `--hig-shadow-md`).
 - **Keep Studio Chrome Ultra-Clean**:
-  - Do **not** add an unnecessary icon/logo block to the top-left title (plain typography `语核酱 Studio` only).
+  - Keep the existing localized title. Do not hardcode a character name in Studio chrome.
   - Do **not** add marketing/tech-stack subtitles, pill badges (`商用级 · 47 拆件`, `VBridger`, `5 层蒙版口腔`), or redundant status clutter.
   - Do **not** add decorative colored dots inside expression preset buttons.
 
 ## 2. Local MediaPipe ARKit 52 Face Tracking (`src/engine/faceTracker.ts`)
-1. **100% Local Assets**: Copy `@mediapipe/tasks-vision` WASM runtime (`vision_wasm_internal.js`, `vision_wasm_internal.wasm`, `vision_wasm_nosimd_internal.*`) and `face_landmarker.task` into `public/mediapipe/`. Point `FilesetResolver.forVisionTasks('./mediapipe')` and `modelAssetPath: './mediapipe/face_landmarker.task'`.
-2. **One-Euro Adaptive Filter**: Filter every ARKit 52 blendshape & Euler head angle (`AngleX`, `AngleY`, `AngleZ`) with a per-channel One-Euro Filter (`minCutoff`, `beta`, `dCutoff`) scaled by the user's smoothing slider — eliminates idle micro-jitter while keeping fast head turns snappy.
+1. **Local assets**: Keep the matching Vision files under `public/mediapipe/wasm/` and `face_landmarker.task` in `public/mediapipe/`. Check the actual requests for `./mediapipe/wasm` and `./mediapipe/face_landmarker.task`.
+2. **One-Euro Adaptive Filter**: The webcam tracker smooths mapped parameters. Measure latency and residual opening rather than assuming zero lag. Compare the [synthetic detector replay](../../nb3-live2d-advanced/references/face.md) with direct inputs and a real trial; never conflate Studio and pet-mode eye compensation.
 3. **Neutral Calibration**: Support one-tap neutral offset calibration (`calibrationOffset`) so users at any seating angle can zero their neutral pose.
 4. **Privacy Mode (隐私点云模式)**:
    - Enabled by default (`privacyMode: true` via `createDefaultTrackingConfig`) across all face-tracking entry points, and automatically restored to `true` whenever face tracking stops or switches away; sets `<video>` opacity to `0` and paints a dark radial-gradient canvas (`#162238 → #0a101c`) with crisp green/cyan facial landmark contours (face oval, brows, eyes, irises, lips).

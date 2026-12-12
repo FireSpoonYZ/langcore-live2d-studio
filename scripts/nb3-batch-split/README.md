@@ -1,6 +1,6 @@
 # Nano Banana 3 批量拆件模板 · Batch Split Template
 
-`nb3-live2d-studio` Skill 的 Phase 1 默认先跑这一步：把母版或**已经画好的全身立绘**批量拆成 Live2D 起步部件，剩下的部件再按 47 件规范单件补。每张图调用 4 次 Nano Banana 3，得到约 22 个整画布透明 PNG，按文件名顺序叠起来就是原图，文件名对应本仓库的部件 ID。
+`nb3-live2d-studio` 面对未分层全身立绘时的批量起步方案。仅在获准上传和付费处理后使用；已有分层或局部精修优先复用原图。四轮调用约得到 22 个可配准的候选部件，按动作需要补齐，不以 47 件为配额。
 
 2026-12-12 实测：17 张 AI 娘全身立绘（1152×2048 到 2144×3840，14 个角色），17 张全部跑完，每张 20–22 个部件，叠回原图的色差（角色范围内每通道平均，0–255）为 3.9–9.8，8 路并发约 30 分钟。
 
@@ -16,9 +16,9 @@ export GEMINI_API_KEY=...        # PowerShell: $env:GEMINI_API_KEY="..."；不�
 ```
 
 - 传文件夹会递归处理里面所有 png/jpg/webp。`--only 名字1,名字2` 只跑指定的图，`--exclude 关键词` 跳过文件名里带这个词的图（比如 `turnaround` 跳过三视图）。
-- 每轮结果缓存在 `out/split/<图名>/raw/<轮>/`。中途失败或想改规则后重组，直接重跑同一条命令，已成功的轮不会再花调用。
+- 每轮结果缓存在 `out/split/<图名>/raw/<轮>/`。仅在源图、提示词和裁切规则未变时复用缓存；改图、改提示或同名来源请使用新输出目录。
 - 模型名默认 `gemini-nano-banana-3`，可用环境变量 `NB3_MODEL` 改。
-- 提示词在 `prompts/p1_body.txt` … `p4_eyes.txt`，照着改就行；别写 `girl`、`skull`，会被内容过滤拦下。
+- 提示词在 `prompts/p1_body.txt` … `p4_eyes.txt`。拒绝生成时检查请求与素材授权，或改用现有分层。
 
 ## 四轮分工
 
@@ -47,8 +47,8 @@ out/split/<图名>/
   manifest.json 裁切框、部件外接框、配准记录、叠回色差
 ```
 
-这是起步件，不是完整的 47 件。耳朵、口型套件、闭眼、左右手臂分开等，还是按 [nb3-part-decomposition.md](../../.agents/skills/nb3-live2d-studio/references/nb3-part-decomposition.md) 单件拆。被挡住的部分是模型补画的，交给 `rigkit` 之前先看一遍 `compare.jpg`。拆分不改变原图授权：原图是非商用的，拆出来的部件也只能非商用。
+交给 `rigkit` 前先看 `compare.jpg` 的发缝、睫线、唇缘与衣纹，确认叠回保真。必要时按[分层指南](../../.agents/skills/nb3-live2d-studio/references/nb3-part-decomposition.md)补齐耳前、口型、手臂或衣料。拆分不扩大原图许可。
 
 ## English
 
-Default first step of the skill's Phase 1. Batch-split the master sheet or finished full-body character art into ~22 registered, full-canvas Live2D starter parts with four Nano Banana 3 calls per image (body → face ∥ hair → eyes). Every layer is snapped back with SIFT because the model often returns parts zoomed or shifted; long side locks are continued from the body pass. Set `GEMINI_API_KEY`, install `requirements.txt`, run `python scripts/nb3-batch-split/batch_split.py <image-or-folder> out/split`. Rules and the part-ID mapping: [nb3-batch-split-template.md](../../.agents/skills/nb3-live2d-studio/references/nb3-batch-split-template.md).
+Batch option for authorized flat artwork; keep existing layers when available. Batch-split the master sheet or finished full-body character art into ~22 registered, full-canvas Live2D starter parts with four Nano Banana 3 calls per image (body → face ∥ hair → eyes). Every layer is snapped back with SIFT because the model often returns parts zoomed or shifted; long side locks are continued from the body pass. Set `GEMINI_API_KEY`, install `requirements.txt`, run `python scripts/nb3-batch-split/batch_split.py <image-or-folder> out/split`. Rules and the part-ID mapping: [nb3-batch-split-template.md](../../.agents/skills/nb3-live2d-studio/references/nb3-batch-split-template.md).
