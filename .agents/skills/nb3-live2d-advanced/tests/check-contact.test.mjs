@@ -21,6 +21,12 @@ test('missing input frame, duplicate, NaN and empty coordinate are rejected', ()
   for (const bad of [trace(frames.slice(1)), good.replace('\n8\t','\n7\t'),good.replace('\n8\t6','\n8\tNaN'),good.replace('\n8\t6','\n8\t')])
     assert.throws(() => run(bad));
 });
+test('rejects malformed last rows and overflow rather than reporting a pass', () => {
+  assert.throws(() => run(trace(frames).trimEnd() + '\t\n'));
+  const huge = trace([[-1e308, -1e308], [0, 0], [1e308, 1e308]]);
+  assert.throws(() => run(huge), /overflow/);
+});
+
 test('impossible tolerances do not pass', () => {
   for (const args of [[0,.01,.1],[100,-.01,.1],[100,.01,0],[100,Infinity,.1]])
     assert.throws(() => checkContact(trace(frames),7,9,...args));

@@ -10,7 +10,7 @@ export function checkContact(tsv, first, last, refWidth, maxGap, minTravel) {
     throw Error('Use an inclusive, nonnegative window of at least three frames.');
   if (![refWidth, maxGap, minTravel].every(finite) || refWidth <= 0 || maxGap < 0 || minTravel <= 0)
     throw Error('Use positive reference width and movement threshold, and a nonnegative gap threshold.');
-  const [head, ...rows] = tsv.trimEnd().split(/\r?\n/);
+  const [head, ...rows] = tsv.replace(/\r?\n$/, '').split(/\r?\n/);
   if (head !== header) throw Error('Expected tab-separated header: ' + header);
   if (rows.length !== last - first + 1) throw Error('Specify every frame of the entire hold window.');
   let peakGap = -1, worstFrame = first, travel = 0, origin;
@@ -22,8 +22,10 @@ export function checkContact(tsv, first, last, refWidth, maxGap, minTravel) {
     if (frame !== first + i) throw Error('Frame gap, duplicate or wrong order at ' + (first + i));
     if (!origin) origin = [targetX, targetY];
     const gap = Math.hypot(handX - targetX, handY - targetY) / refWidth;
+    const distance = Math.hypot(targetX - origin[0], targetY - origin[1]) / refWidth;
+    if (!finite(gap) || !finite(distance)) throw Error('Measurement overflow at frame ' + frame);
     if (gap > peakGap) { peakGap = gap; worstFrame = frame; }
-    travel = Math.max(travel, Math.hypot(targetX - origin[0], targetY - origin[1]) / refWidth);
+    travel = Math.max(travel, distance);
   });
   const result = peakGap > maxGap ? 'SLIP' : travel < minTravel ? 'INCONCLUSIVE' : 'WITHIN_TOLERANCE';
   return { result, first, last, frames: rows.length, worstFrame, peakGap, targetTravel: travel };

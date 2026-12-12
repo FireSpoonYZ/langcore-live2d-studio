@@ -1,0 +1,31 @@
+{
+  "target": "studio",
+  "mode": "queue",
+  "durationSec": 6,
+  "keyframes": [
+    {"t": 0, "params": {"ParamAngleX": 0, "ParamAngleY": 0, "ParamBodyAngleX": 0, "ParamEyeBallX": 0, "ParamEyeLOpen": 1, "ParamEyeROpen": 1, "ParamEyeLSmile": 0, "ParamEyeRSmile": 0, "ParamMouthOpenY": 0, "ParamMouthFunnel": 0, "ParamMouthForm": 0.25}},
+    {"t": 0.4, "params": {"ParamEyeBallX": 0}},
+    {"t": 0.55, "params": {"ParamEyeBallX": 0.5}},
+    {"t": 0.65, "params": {"ParamAngleX": 0, "ParamAngleY": 0}},
+    {"t": 0.8, "params": {"ParamBodyAngleX": 0}},
+    {"t": 1.1, "params": {"ParamAngleX": 16, "ParamAngleY": -4, "ParamEyeBallX": 0.08}},
+    {"t": 1.35, "params": {"ParamBodyAngleX": 4}},
+    {"t": 1.5, "params": {"ParamAngleX": 14, "ParamAngleY": 0, "ParamMouthOpenY": 0, "ParamMouthFunnel": 0}},
+    {"t": 1.75, "params": {"ParamMouthOpenY": 0.32, "ParamMouthFunnel": 0.54}},
+    {"t": 2.05, "params": {"ParamMouthOpenY": 0.32, "ParamMouthFunnel": 0}},
+    {"t": 2.25, "params": {"ParamMouthOpenY": 0, "ParamMouthFunnel": 0}},
+    {"t": 2.55, "params": {"ParamAngleX": 14, "ParamAngleY": 0, "ParamEyeLOpen": 1, "ParamEyeROpen": 1, "ParamMouthForm": 0.25}},
+    {"t": 2.7, "params": {"ParamEyeLOpen": 0, "ParamEyeROpen": 0, "ParamEyeLSmile": 0, "ParamEyeRSmile": 0}},
+    {"t": 2.9, "params": {"ParamEyeLSmile": 0, "ParamEyeRSmile": 0}},
+    {"t": 3.3, "params": {"ParamAngleX": 10, "ParamAngleY": -10, "ParamEyeLSmile": 0.8, "ParamEyeRSmile": 0.8, "ParamMouthForm": 0.82}},
+    {"t": 3.45, "params": {"ParamEyeLOpen": 0, "ParamEyeROpen": 0}},
+    {"t": 3.55, "params": {"ParamEyeLOpen": 0.62, "ParamEyeROpen": 0.62, "ParamEyeLSmile": 0.8, "ParamEyeRSmile": 0.8, "ParamEyeBallX": 0.08}},
+    {"t": 3.75, "params": {"ParamEyeLOpen": 1, "ParamEyeROpen": 1, "ParamEyeBallX": -0.3, "ParamAngleX": 10, "ParamAngleY": -4}},
+    {"t": 3.95, "params": {"ParamBodyAngleX": 4}},
+    {"t": 4.15, "params": {"ParamEyeLSmile": 0.22, "ParamEyeRSmile": 0.22, "ParamMouthForm": 0.82}},
+    {"t": 4.45, "params": {"ParamAngleX": -3, "ParamAngleY": 3, "ParamEyeBallX": 0}},
+    {"t": 4.7, "params": {"ParamBodyAngleX": -0.6}},
+    {"t": 5, "params": {"ParamAngleX": 0, "ParamAngleY": 0, "ParamBodyAngleX": 0, "ParamEyeBallX": 0, "ParamEyeLOpen": 1, "ParamEyeROpen": 1, "ParamEyeLSmile": 0, "ParamEyeRSmile": 0, "ParamMouthOpenY": 0, "ParamMouthFunnel": 0, "ParamMouthForm": 0.25}},
+    {"t": 6, "params": {"ParamAngleX": 0, "ParamAngleY": 0, "ParamBodyAngleX": 0, "ParamEyeBallX": 0, "ParamEyeLOpen": 1, "ParamEyeROpen": 1, "ParamEyeLSmile": 0, "ParamEyeRSmile": 0, "ParamMouthOpenY": 0, "ParamMouthFunnel": 0, "ParamMouthForm": 0.25}}
+  ]
+}
